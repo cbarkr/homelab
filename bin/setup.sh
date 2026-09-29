@@ -24,11 +24,10 @@ apt install -y podman-compose
 # Configure UFW
 ufw default deny incoming
 ufw default allow outgoing
-ufw allow ssh # SSH
-ufw allow 9090 # Cockpit
-ufw allow http # HTTP (root)
-ufw allow https # HTTPS (non-root)
 ufw allow 53 # DNS (root)
+ufw allow ssh # SSH (root)
+ufw allow http # HTTP (root)
+ufw allow https # HTTPS (root)
 ufw allow 4443 # HTTPS (non-root)
 ufw allow 5300 # DNS (non-root)
 ufw allow 8000 # HTTP (non-root)
@@ -36,6 +35,7 @@ ufw allow 8080 # Adguard client
 ufw allow 8081 # Seafile client
 ufw allow 8082 # Immich client
 ufw allow 8083 # Uptime Kuma client
+ufw allow 9090 # Cockpit
 
 # Configure NAT rules
 # These are used to forward traffic from rootful ports to rootless ports

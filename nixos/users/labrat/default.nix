@@ -1,0 +1,19 @@
+{ ... }:
+
+{
+  users.users.labrat = {
+    isNormalUser = true;
+    extraGroups = [
+      "networkmanager"
+      "wheel"
+    ];
+
+    # mkpasswd -m scrypt
+    hashedPassword = "$7$CU..../....nus3RT0l7MJ/WyQB1fSMQ0$cK1i27RpCJhzqZyxpL217lNcnQc2QSY6gDmBBDLmqk4";
+
+    #  ssh-keygen -t mldsa44-ed25519 -C 'homelab'
+    openssh.authorizedKeys.keys = [
+      "ssh-mldsa44-ed25519 AAAAE3NzaC1tbGRzYTQ0LWVkMjU1MTkAAAVAal/C5ROOztSQ59kJ3dLkMqRh1zLKt80meFRMXHrU0f8k/RV7M36JPshIiqxrUgoEIImjx6gyXWer8ncp36CgrVlLAyEkCJX7/N5C95Ye3d0hikvQ445gj/xU85gDYh2cFm1GyRBYFBN392IVWVRbXreot1TKWpaLEFvff+f3STg1Wcf+F4THsaApE5CWIf/a/Kd3hMpElnoESWv6Z5UMF37j5kNiA+dbFBghpBx102kjmg6QPNN0Wk861JhSFTKkljfipU1uoDQZ8SpWqkmA/ngE1C9xTVwTsLocG06qw/BsvB5f4a+8w+W0jI9X5pVUF4AoKZXU604RjIajeeBofA+8Ipwft7MJZ1q8/BRHbg7x3nByvUbwEuNCpOeWnkFiqkG4O4TcyaTO4ipQRkjAwBn9qzzOFmxmyb39EJOkdtgJJKYeRjc/w35axBgZXkj+hp87AybVwX2GxrbqWHgcoulG1vpPkcXiWAHw6RSx6r2bj6ZJJYtlNLrrU3aIwSpAa5ai36Jld/vNsXcid1cNoXF/GcT8yVJQnVc5ZrI2lu9dkWqudaZF3g1R+fHZRe/0V1lLqcsBReRkYaIK0SAKthn5lVGP/9ZKrnwG2eHId2/l9ClOrHeVoHL1wYS+5CzURaaEcA2xCnLLyjTj9YQwRbtkToxSmnQPxJB+h1w3fdHjg0sIK3AcHo/su/Oqw3kxCkmKgL/qzWswi+j0KmAkWH/r68zBojoCNEqxDrz+NAerGruEHB1EerZxX1UdCc4TBy4anj4Sieo1OUGqXZpwEDaHpu/BYBgDuAjiS5eZc3cFw30Mn8tOkDPndgAnrYVhSet7MxTmaUV+5Gi0ZodQFT3mBNlTf3OBWY2LIZRgu9MbqDWDPMCbZ4ES2mtgh+aY7XyYshwPozCQJbWShcyQH8YUrwc2ZG3ix+EGtEyIrAj0XdPPuoyxh1FwWbXgpE6Vpd/VMbJEvJV7iHYj7wmajoYkj849CEdpEHUHNuvmroH0AWzZRtuQ6x6kzIU/pT6jQkZYjhtTD6CyIZgGudCFSY9vxvKzuUog8q2VuaIzAYLJVuYMJC51KXC0RdbNQIaHt4x38W9yL6G2mVTsaBxeD0bZdkF2+ph3JrSIx5iiYCha4hGuAq6CMNKT8z/CrWqWhYl/d0JysbuoC4OK91V7rqs8EJK2diWnPV8Nb6OgCuSoik3pN0R8W/VFR5Pbt2BnLFqZ4aSJCwMr5eIPWdeEO6C7LrIZpDN1MmyiepSSM1vPvFxuI49ejC6fOt4SwblesZ2Wse7VK0lc3ZFqZ/2NgVJN/bMGJbtLILXCtUvbkZzCai4X8jl3d4sjHwz5UqKsjZoxTvwxOct64tnEMdLnyBkvaSA+g4/ccP5rvmGkn/y5OIKdjII3IAaO/HWnXorY+cvoDRbYoayXIkT0c0YoFNJ2QNK/b/Hc58lT61mt1XMnLKOUCB/7C1NFt2JiFauGlfimQ0KDAKe68yyQzvodg+YXyQmYFAwSsebVNpSfU11onizs8BFh7K9mfvZUF0e8ctIgswalIQ6kQcxGYKNECHczk1ZU+xt/wA7mkDOE/ee/EoTBaMqESUir617altttlDvGcVHTcjp2RuU55Sb5j982JKb5Voiau9XMQzp8tME82sUprBKoqCWtAYgHvkiK8S5cZ1Lp0ff46QJCOUIB+w2uWpfEqq1DnyXkamzAHkdnwBoIEXYwf1rlDdg3pWarRSwV5OwYKdlj0mqdgdc3NSD5LMrvsDn0A/fQPy4B/2a3mcKfQwNLEKj4lPjtwNFb homelab"
+    ];
+  };
+}

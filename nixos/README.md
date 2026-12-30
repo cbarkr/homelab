@@ -55,17 +55,22 @@ $ cd /tmp/homelab/nixos
 6. Move the hardware configuration to the host configuration:
 
 ```shell
-$ mv /tmp/hardware/hardware-configuration.nix hosts/<hostname>
+$ sudo mv /tmp/hardware/hardware-configuration.nix hosts/<hostname>
+$ sudo chown -R nixos:users hosts/<hostname>
 ```
 
 7. Commit and push the hardware configuration:
 
 ```shell
 # Temporarily install the GitHub CLI in the current shell
-$ nix shell nixpkgs#gh
+$ nix --extra-experimental-features 'nix-command flakes' shell nixpkgs#gh
 
 # Authenticate with GitHub
 $ gh auth login
+
+# Configure email/name (since `gh` doesn't seem to do so)
+$ git config --global user.email "<user-email>"
+$ git config --global user.name "<user-name>"
 
 # Commit and push
 $ git add hosts/<hostname>/hardware-configuration.nix
@@ -79,15 +84,20 @@ $ git push origin
 # Identify the target disk
 $ lsblk -o NAME,SIZE,TYPE,MODEL
 
-# Identify the device identifier
-$ ls -l /dev/disk/by-id/
+# Identify the device identifier (for `<disk-name>` in `lsblk` output)
+$ ls -l /dev/disk/by-id/ | grep <disk-name>
 
 # Install via `disko-install`
-$ sudo nix run github:nix-community/disko/latest#disko-install -- \
+$ sudo nix --extra-experimental-features 'nix-command flakes' \
+  run github:nix-community/disko/latest#disko-install -- \
   --write-efi-boot-entries \
   --flake .#<hostname> \
   --disk main /dev/disk/by-id/<disk-id>
 ```
+
+> [!NOTE]
+> `disko-install` may complain that `flake.nix` doesn't exist (even if it does!)
+> If this happens, try prepending `path:` to the absolute path of the flake
 
 ## Post-installation ##
 
@@ -95,4 +105,16 @@ $ sudo nix run github:nix-community/disko/latest#disko-install -- \
 
 ```shell
 $ sudo reboot
+```
+
+2. Clone the repo in the installed system:
+
+```shell
+$ git clone https://github.com/cbarkr/homelab ~/homelab
+```
+
+## Updates ##
+
+```shell
+$ sudo nixos-rebuild switch --flake ~/homelab/nixos
 ```

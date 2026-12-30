@@ -7,5 +7,6 @@
     ./locale
     ./net
     ./nix
+    ./sudo
   ];
 }

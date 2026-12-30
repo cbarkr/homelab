@@ -1,15 +1,12 @@
 {
   disko.devices.disk.main = {
     type = "disk";
-    device = "/dev/disk/by-diskseq/1";
 
     content = {
       type = "gpt";
 
       partitions = {
         ESP = {
-          priority = 1;
-          name = "ESP";
           size = "1G";
           type = "EF00";
 
@@ -22,8 +19,6 @@
         };
 
         root = {
-          priority = 2;
-          name = "root";
           size = "100%";
 
           content = {

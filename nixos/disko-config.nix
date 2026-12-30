@@ -22,13 +22,9 @@
           size = "100%";
 
           content = {
-            type = "btrfs";
-            extraArgs = [ "-f" ]; # Override existing partition
+            type = "filesystem";
+            format = "ext4";
             mountpoint = "/";
-            mountOptions = [
-              "compress=zstd"
-              "noatime"
-            ];
           };
         };
       };

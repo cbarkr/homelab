@@ -34,6 +34,7 @@
           modules = [
             ./configuration.nix
             ./disko-config.nix
+            ./hosts/${name}/configuration.nix
             ./hosts/${name}/hardware-configuration.nix
 
             disko.nixosModules.disko

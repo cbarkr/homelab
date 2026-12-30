@@ -18,5 +18,14 @@
     };
 
     tailscale.enable = true;
+
+    avahi = {
+      enable = true;
+
+      settings.publish = {
+        "disable-publishing" = false;
+        "publish-addresses" = true;
+      };
+    };
   };
 }

@@ -10,16 +10,16 @@ spec:
 
   source:
     repoURL: https://github.com/cbarkr/homelab.git
-    path: kubernetes/infra/argocd/install
+    path: kubernetes/infra/argocd/config # Self-referential so Argo CD manages itself
     targetRevision: v3 # TODO: Change once merged into `main`
 
   destination:
     server: https://kubernetes.default.svc
-    namespace: argocd # NOTE: See ./namespace.yaml
+    namespace: argocd
 
   syncPolicy:
     automated:
-      prune: true
+      prune: false # TODO: Enable once confirmed working
       selfHeal: true
 
     # REF: https://argo-cd.readthedocs.io/en/stable/operator-manual/declarative-setup/#server-side-apply-requirement

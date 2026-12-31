@@ -1,0 +1,15 @@
+# How to use this file:
+# 1. `cp kubernetes/templates/config.yaml kubernetes/{app,infra}/<name>`
+# 2. fill in `name`, `chart`, and `destination`
+# 3. profit
+
+name: <application-name> # must be unique across the cluster
+
+chart:
+  repoURL: <helm-repository-url>
+  name: <chart-name>
+  version: <chart-version>
+  releaseName: <helm-release-name>
+
+destination:
+  namespace: <namespace>

@@ -1,0 +1,51 @@
+
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+
+metadata:
+  name: applicationset
+  namespace: argocd
+
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+
+  generators:
+    - git:
+      repoURL: https://github.com/cbarkr/homelab.git
+      revision: v3 # TODO: Change once merged into `main`
+      files:
+        - path: kubernetes/infra/*/config.yaml
+        - path: kubernetes/apps/*/config.yaml
+
+  template:
+    metadata:
+      name: '{{ .name }}'
+    spec:
+      project: default
+
+      sources:
+        - repoURL: '{{ .chart.repoURL }}'
+          chart: '{{ .chart.name }}'
+          targetRevision: '{{ .chart.version }}'
+          helm:
+            releaseName: '{{ .chart.releaseName }}'
+            valueFiles:
+              - $values/{{ .path.path }}/values.yaml
+
+        - repoURL: https://github.com/cbarkr/homelab.git
+          targetRevision: v3 # TODO: Change once merged into `main`
+          ref: values # Used by `sources[0].helm.valueFiles` above
+
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: '{{ .destination.namespace }}'
+
+      syncPolicy:
+        automated:
+          enabled: false  # TODO: Enable once helmfile -> argo transition working
+          prune: true
+          selfHeal: true
+
+        syncOptions:
+          - CreateNamespace=true

@@ -44,4 +44,12 @@
   };
 
   boot.kernelModules = [ "iscsi_tcp" ];
+
+  # Longhorn tries to execute `/usr/bin/nsenter`; but on NixOS,
+  # this lives under `/run/current-system/sw/bin/`
+  # NixOS doesn't use `/usr/local/bin`, so it should be safe to symlink
+  # REF: https://github.com/longhorn/longhorn/issues/2166
+  systemd.tmpfiles.rules = [
+    "L+ /usr/local/bin - - - - /run/current-system/sw/bin/"
+  ];
 }

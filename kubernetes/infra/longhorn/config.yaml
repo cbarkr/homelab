@@ -1,0 +1,10 @@
+name: longhorn
+
+chart:
+  repoURL: https://charts.longhorn.io
+  name: longhorn
+  version: "1.13.1"
+  releaseName: longhorn
+
+destination:
+  namespace: longhorn-system

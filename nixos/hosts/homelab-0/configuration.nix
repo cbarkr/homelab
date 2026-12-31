@@ -4,7 +4,7 @@
   fileSystems = {
     # Internal SATA SSD
     "/mnt/data" = {
-      device = "/dev/disk/by-uuid/a445e547-44cb-4edb-b6ac-79f061fe1c7a";
+      device = "/dev/disk/by-uuid/0136dd82-eda2-4584-a393-a545f34fefd6";
       fsType = "ext4";
       options = [
         "defaults"

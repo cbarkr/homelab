@@ -6,7 +6,10 @@
       enable = true;
 
       interfaces.enp3s0 = {
-        allowedTCPPorts = [ 6443 ];
+        allowedTCPPorts = [
+          443 # Argo CD UI / API
+          6443 # Kubernetes API
+        ];
       };
     };
 

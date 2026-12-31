@@ -1,0 +1,11 @@
+defaultSettings:
+  createDefaultDiskLabeledNodes: true
+  defaultDataPath: /mnt/data
+  defaultReplicaCount: 1 # Single-node cluster (for now!)
+  replicaAutoBalance: least-effort
+
+persistence:
+  dataEngine: "v1"
+  defaultClass: true
+  defaultClassReplicaCount: 1 # Single-node cluster (for now!)
+  defaultFsType: "ext4"

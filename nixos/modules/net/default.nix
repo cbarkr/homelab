@@ -1,4 +1,4 @@
-{ ... }:
+{ config, ... }:
 
 {
   networking = {
@@ -27,5 +27,14 @@
         "publish-addresses" = true;
       };
     };
+
+    openiscsi = {
+      enable = true;
+      # Non-compliant IQN namespace, but who cares;
+      # this is only internally-facing anyways
+      name = "iqn.2000-10.internal.homelab:${config.networking.hostName}";
+    };
+
+    boot.kernelModules = [ "iscsi_tcp" ];
   };
 }

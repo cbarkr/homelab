@@ -43,7 +43,7 @@ spec:
 
       syncPolicy:
         automated:
-          enabled: false  # TODO: Enable once helmfile -> argo transition working
+          enabled: true
           prune: true
           selfHeal: true
 

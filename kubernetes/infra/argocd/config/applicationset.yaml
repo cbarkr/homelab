@@ -12,11 +12,11 @@ spec:
 
   generators:
     - git:
-      repoURL: https://github.com/cbarkr/homelab.git
-      revision: v3 # TODO: Change once merged into `main`
-      files:
-        - path: kubernetes/infra/*/config.yaml
-        - path: kubernetes/apps/*/config.yaml
+        repoURL: https://github.com/cbarkr/homelab.git
+        revision: v3 # TODO: Change once merged into `main`
+        files:
+          - path: kubernetes/infra/*/config.yaml
+          - path: kubernetes/apps/*/config.yaml
 
   template:
     metadata:

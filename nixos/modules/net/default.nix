@@ -2,7 +2,14 @@
 
 {
   networking = {
-    firewall.enable = true;
+    firewall = {
+      enable = true;
+
+      interfaces.enp3s0 = {
+        allowedTCPPorts = [ 6443 ];
+      };
+    };
+
     networkmanager.enable = true;
   };
 
